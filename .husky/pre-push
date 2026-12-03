@@ -1,0 +1,6 @@
+# The same gate CI runs, before anything is pushed: strict type check, Biome (lint + format), then the tests.
+# Skip once with `git push --no-verify`, or for a whole shell with HUSKY=0.
+node scripts/check-node.mjs --checkout || exit 1
+npm run --silent typecheck || { echo "Type errors above. Fix them, commit, then push again."; exit 1; }
+npx biome ci . || { echo "Run \`npm run format\` (and fix any lint errors), commit, then push again."; exit 1; }
+npm test --silent || { echo "Tests failed. Fix them, commit, then push again."; exit 1; }

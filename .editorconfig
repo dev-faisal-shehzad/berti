@@ -1,0 +1,22 @@
+# EditorConfig keeps every editor on the same basic style: https://editorconfig.org
+#
+# Cross-tool alignment (change in one place, mirror the others):
+# - indent / max_line_length: Biome's formatter in biome.json (indentStyle space, indentWidth 2, lineWidth 120).
+#   Biome also reads this file; biome.json wins where both set something.
+# - LF / UTF-8 / final newline: .gitattributes (eol=lf) and .vscode/settings.json (files.eol).
+root = true
+
+[*]
+end_of_line = lf
+charset = utf-8
+trim_trailing_whitespace = true
+insert_final_newline = true
+indent_style = space
+indent_size = 2
+tab_width = 2
+# Biome: formatter.lineWidth in biome.json should match this.
+max_line_length = 120
+
+[*.md]
+# Markdown can end a line with two spaces on purpose (a line break).
+trim_trailing_whitespace = false

@@ -1,0 +1,59 @@
+name: Bug report
+description: Berti didn't connect, stay connected or behave as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Never paste your machine key.** `status` and `logs` don't print it, but check
+        anything else before you paste it.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. berti connect
+        2. Approve the code in Berto
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: version
+    attributes:
+      label: Output of `berti version`
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: Output of `berti status`
+      render: text
+  - type: textarea
+    id: logs
+    attributes:
+      label: The relevant lines from `berti logs`
+      render: text
+  - type: dropdown
+    id: os
+    attributes:
+      label: System
+      options: [macOS, Windows, Linux, WSL]
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How you installed it
+      options:
+        - From the GitHub release (npm install -g …/berti.tgz)
+        - From a checkout (npm run setup or npm start)
+    validations:
+      required: true

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question about using Berto
+    url: https://berto.ai
+    about: For your workspace, tickets or account, ask Berto's support. This repo is only for the runner.

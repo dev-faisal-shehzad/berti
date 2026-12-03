@@ -1,0 +1,75 @@
+{
+  "name": "berti",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Your friendly desktop agent for ticket work: connects your computer to your ticket boards, keeps their updates on your machine, notifies you, and hands work to Claude.",
+  "keywords": [
+    "agent",
+    "ai-agent",
+    "automation",
+    "claude",
+    "claude-code",
+    "cli",
+    "desktop-agent",
+    "developer-tools",
+    "github",
+    "issue-tracker",
+    "jira",
+    "notifications",
+    "project-management",
+    "slack",
+    "ticketing",
+    "tickets",
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dev-faisal-shehzad/berti.git"
+  },
+  "homepage": "https://github.com/dev-faisal-shehzad/berti#readme",
+  "bugs": {
+    "url": "https://github.com/dev-faisal-shehzad/berti/issues"
+  },
+  "bin": {
+    "berti": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.js",
+    "scripts/check-node.mjs",
+    "scripts/after-install.mjs",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "preinstall": "node scripts/check-node.mjs",
+    "postinstall": "node scripts/after-install.mjs",
+    "build": "tsc -p tsconfig.json",
+    "start": "npm run build && node --env-file=.env dist/cli.js",
+    "prepare": "husky && npm run build",
+    "test": "npm run build && node scripts/run-tests.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.scripts.json",
+    "setup": "node scripts/install-local.mjs",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "check": "npm run typecheck && biome ci .",
+    "diagram": "node scripts/build-diagram.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/keyring": "2.1.2",
+    "ws": "8.23.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/node": "22.20.7",
+    "@types/ws": "8.18.2",
+    "husky": "9.1.7",
+    "typescript": "7.0.2"
+  }
+}

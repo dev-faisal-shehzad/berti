@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm ci)",
+      "Bash(npm test)",
+      "Bash(npm run check)",
+      "Bash(npm run lint)",
+      "Bash(npm run format)",
+      "Bash(npm run build)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run diagram)",
+      "Bash(gh run list:*)",
+      "Bash(gh run view:*)"
+    ],
+    "deny": ["Bash(npm publish:*)"]
+  },
+  "enabledPlugins": {
+    "superpowers@superpowers-dev": true,
+    "context7@context7-marketplace": true
+  },
+  "extraKnownMarketplaces": {
+    "superpowers-dev": {
+      "source": { "source": "github", "repo": "obra/superpowers" }
+    },
+    "context7-marketplace": {
+      "source": { "source": "github", "repo": "upstash/context7" }
+    }
+  }
+}

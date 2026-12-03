@@ -1,0 +1,27 @@
+name: Feature request
+description: Something Berti should do, or do differently.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you're trying to do
+      description: The problem or the job you want done, not the solution yet.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
+      description: How you picture it working. Commands, messages or screens in Berto are all welcome.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you do today instead
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Where it would change
+      options:
+        - label: Only the runner on the computer
+        - label: Berto too (pairing, the live connection, or My Machines)

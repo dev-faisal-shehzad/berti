@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Node comes from .nvmrc everywhere, the same version `nvm use` gives you locally.
+jobs:
+  check:
+    name: Type check and lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Type check (src and scripts)
+        run: npm run typecheck
+      - name: Biome lint and format
+        run: npx biome ci .
+
+  test:
+    name: Tests · ${{ matrix.system.name }} · ${{ matrix.node.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        system:
+          - { name: macOS, runner: macos-latest }
+          - { name: Windows, runner: windows-latest }
+          - { name: Linux, runner: ubuntu-latest }
+        # pinned: the version in .nvmrc, which `nvm use` gives you locally and the package requires.
+        # latest LTS: the newest Node LTS, so a Node upgrade that breaks the runner shows up early.
+        node:
+          - { name: pinned Node, file: .nvmrc, version: "" }
+          - { name: latest Node LTS, file: "", version: "lts/*" }
+    runs-on: ${{ matrix.system.runner }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: ${{ matrix.node.file }}
+          node-version: ${{ matrix.node.version }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Package installs and runs
+        shell: bash
+        run: |
+          npm pack
+          npm install --global ./berti-*.tgz
+          berti version
