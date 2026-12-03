@@ -1,4 +1,4 @@
-# <img src="docs/berti-icon.svg" width="40" height="40" alt="" align="center"> Berti
+# <img src="docs/berti-icon.svg" width="40" height="40" alt="" align="top"> Berti
 
 [![CI](https://github.com/dev-faisal-shehzad/berti/actions/workflows/ci.yml/badge.svg)](https://github.com/dev-faisal-shehzad/berti/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/dev-faisal-shehzad/berti)](https://github.com/dev-faisal-shehzad/berti/releases)
